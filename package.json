@@ -1,0 +1,32 @@
+{
+  "name": "advanced-banking-system",
+  "version": "1.0.0",
+  "description": "A comprehensive web-based banking application with authentication, loan management, bill payments, and savings goals tracking",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/advanced-banking-system.git"
+  },
+  "keywords": [
+    "banking",
+    "finance",
+    "loan-management",
+    "bill-payment",
+    "savings",
+    "web-app",
+    "javascript",
+    "html",
+    "css",
+    "fintech"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/advanced-banking-system/issues"
+  },
+  "homepage": "https://github.com/yourusername/advanced-banking-system#readme"
+}

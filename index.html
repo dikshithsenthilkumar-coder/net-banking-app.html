@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Banking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Advanced Banking System</h1>
+            <p id="headerSubtitle">Secure • Fast • Reliable</p>
+        </div>
+
+        <!-- Login/Register Screen -->
+        <div class="screen active" id="authScreen">
+            <div class="auth-container">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab-button" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <div class="message" id="authMessage"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerFullName">Full Name</label>
+                        <input type="text" id="registerFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" required minlength="4">
+                        <small>At least 4 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required minlength="6" oninput="checkPasswordStrength(this.value)">
+                        <small>At least 6 characters</small>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="strengthBar"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerInitialDeposit">Initial Deposit ($)</label>
+                        <input type="number" id="registerInitialDeposit" min="100" step="0.01" required>
+                        <small>Minimum $100 to open account</small>
+                    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div class="screen" id="dashboardScreen">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <h2 id="userName">Welcome</h2>
+                    <p id="userEmail"></p>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div class="account-cards">
+                <div class="card">
+                    <h3>Available Balance</h3>
+                    <div class="card-value" id="balanceDisplay">$0.00</div>
+                    <div class="card-subtitle" id="accountNumberDisplay"></div>
+                </div>
+                <div class="card">
+                    <h3>Total Deposits</h3>
+                    <div class="card-value" id="totalDeposits" style="color: #28a745;">$0.00</div>
+                    <div class="card-subtitle">Lifetime deposits</div>
+                </div>
+                <div class="card">
+                    <h3>Total Withdrawals</h3>
+                    <div class="card-value" id="totalWithdrawals" style="color: #dc3545;">$0.00</div>
+                    <div class="card-subtitle">Lifetime withdrawals</div>
+                </div>
+                <div class="card">
+                    <h3>Transactions</h3>
+                    <div class="card-value" id="transactionCount" style="color: #ffc107;">0</div>
+                    <div class="card-subtitle">Total transactions</div>
+                </div>
+                <div class="card">
+                    <h3>Active Loans</h3>
+                    <div class="card-value" id="activeLoanCount" style="color: #17a2b8;">0</div>
+                    <div class="card-subtitle">Outstanding loans</div>
+                </div>
+                <div class="card">
+                    <h3>Credit Score</h3>
+                    <div class="card-value" id="creditScore" style="color: #6610f2;">850</div>
+                    <div class="card-subtitle">Excellent</div>
+                </div>
+            </div>
+
+            <div class="banking-options">
+                <div class="option-card" onclick="showTransactionScreen('deposit')">
+                    <div class="option-icon">💰</div>
+                    <h4>Deposit</h4>
+                    <p>Add funds to account</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('withdraw')">
+                    <div class="option-icon">💵</div>
+                    <h4>Withdraw</h4>
+                    <p>Take money out</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('transfer')">
+                    <div class="option-icon">🔄</div>
+                    <h4>Transfer</h4>
+                    <p>Send to another account</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('statement')">
+                    <div class="option-icon">📊</div>
+                    <h4>Statement</h4>
+                    <p>View transaction history</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('profile')">
+                    <div class="option-icon">👤</div>
+                    <h4>Profile</h4>
+                    <p>Account settings</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('loan')">
+                    <div class="option-icon">🏦</div>
+                    <h4>Apply for Loan</h4>
+                    <p>Request a loan</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('loanMenu')">
+                    <div class="option-icon">📋</div>
+                    <h4>My Loans</h4>
+                    <p>View & manage loans</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('payBills')">
+                    <div class="option-icon">💳</div>
+                    <h4>Pay Bills</h4>
+                    <p>Utilities & payments</p>
+                </div>
+
+                <div class="option-card" onclick="showTransactionScreen('savings')">
+                    <div class="option-icon">🎯</div>
+                    <h4>Savings Goals</h4>
+                    <p>Track your savings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Screens -->
+        <div class="screen" id="transactionScreen">
+            <div class="transaction-modal">
+                <div class="modal-header">
+                    <h2 id="transactionTitle">Transaction</h2>
+                    <button class="close-btn" onclick="backToDashboard()">✕</button>
+                </div>
+                <div class="message" id="transactionMessage"></div>
+                <div id="transactionContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
